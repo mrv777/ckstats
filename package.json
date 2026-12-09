@@ -22,10 +22,10 @@
     "pnpm": ">=10.0.0"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.107.1",
+    "@tanstack/react-query": "^5.108.4",
     "bech32": "^2.0.0",
     "bs58check": "^4.0.0",
-    "daisyui": "^5.8.1",
+    "daisyui": "^5.8.3",
     "echarts": "^6.1.0",
     "next": "^16.4.6",
     "node-cache": "^5.1.2",
@@ -42,13 +42,13 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^6.9.1",
     "@types/jest": "^30.0.0",
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.7",
     "@types/pg": "^8.23.1",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "dotenv": "^17.4.2",
     "dotenv-cli": "^11.1.0",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-prettier": "^5.5.7",
@@ -61,6 +61,6 @@
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.73.0"
+    "typescript-eslint": "^8.74.0"
   }
 }

@@ -1,7 +1,5 @@
 export const revalidate = 60;
 
-import React from 'react';
-
 import Link from 'next/link';
 
 import { getTopUserDifficulties } from '../lib/api';
