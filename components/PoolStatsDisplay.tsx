@@ -179,10 +179,12 @@ export default function PoolStatsDisplay({
                       </div>
                     )}
                     {key === 'diff' && (
-                      <div
-                        className="stat-desc tooltip text-left"
-                        data-tip="Odds of a round lasting this long, relative to an average round"
-                      >
+                      <div className="stat-desc tooltip tooltip-end text-left">
+                        <div className="tooltip-content">
+                          Odds of a round lasting this long,
+                          <br />
+                          relative to an average round
+                        </div>
                         Luck: {calculateLuck(stats.diff)}
                       </div>
                     )}
