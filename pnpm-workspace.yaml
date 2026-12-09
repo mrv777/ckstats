@@ -2,14 +2,19 @@ packages:
   - '.'
 # Project-wide settings
 overrides:
-  # Security fixes for transitive dependencies (Node 18 compatible)
+  # Security fixes for transitive dependencies (Node 22 compatible)
   # next pins postcss@8.4.31
   postcss: ^8.5.23
-  # sharp >=0.35 requires Node >=20.9; keep 0.34.x for Ubuntu 24.04 (Node 18)
-  sharp: ~0.34.5
+  # cross-spawn < 7.1.1 has critical/high command injection advisories
+  cross-spawn: ^7.1.1
 allowBuilds:
   sharp: true
   unrs-resolver: true
   # install script only builds from source when explicitly requested; prebuilt binaries are used
   '@parcel/watcher': false
 minimumReleaseAge: 10080  # 7 days in minutes
+# Deny-by-default for dependency agent skills: an empty dir list turns skills
+# off entirely, so no dependency (current or future) can link SKILL.md
+# instructions into agent skill directories, and none are offered for approval.
+skills:
+  dirs: []
