@@ -14,6 +14,7 @@ import {
   calculatePercentageChange,
   getPercentageChangeColor,
   calculateAverageTimeToBlock,
+  calculateLuck,
 } from '../utils/helpers';
 
 const CountdownTimer = dynamic(() => import('./CountdownTimer'), {
@@ -175,6 +176,14 @@ export default function PoolStatsDisplay({
                     {key === 'users' && (
                       <div className="stat-desc">
                         Idle: {formatNumber(stats.idle)}
+                      </div>
+                    )}
+                    {key === 'diff' && (
+                      <div
+                        className="stat-desc tooltip text-left"
+                        data-tip="Odds of a round lasting this long, relative to an average round"
+                      >
+                        Luck: {calculateLuck(stats.diff)}
                       </div>
                     )}
                   </div>
