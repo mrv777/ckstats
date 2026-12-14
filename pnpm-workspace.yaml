@@ -2,11 +2,9 @@ packages:
   - '.'
 # Project-wide settings
 overrides:
-  # Security fixes for transitive dependencies (Node 22 compatible)
-  # next pins postcss@8.4.31
-  postcss: ^8.5.23
-  # cross-spawn < 7.1.1 has critical/high command injection advisories
-  cross-spawn: ^7.1.1
+  # glob < 14 is deprecated upstream; jest 30 (jest-config/runtime/reporters)
+  # and test-exclude (via babel-plugin-istanbul) still pin glob@^10/^13
+  glob: ^14.0.0
 allowBuilds:
   sharp: true
   unrs-resolver: true
