@@ -1,6 +1,5 @@
 const js = require('@eslint/js');
 const nextPlugin = require('@next/eslint-plugin-next');
-const importPlugin = require('eslint-plugin-import');
 const reactPlugin = require('eslint-plugin-react');
 const reactHooksPlugin = require('eslint-plugin-react-hooks');
 const jsxA11yPlugin = require('eslint-plugin-jsx-a11y');
@@ -30,7 +29,6 @@ module.exports = [
     ],
     ignores: ['**/.next/**', '**/node_modules/**'],
     plugins: {
-      'import': importPlugin,
       'prettier': prettierPlugin,
     },
     languageOptions: {
@@ -46,7 +44,6 @@ module.exports = [
       },
     },
     rules: {
-      'import/order': 'off',
       'prettier/prettier': 'off',
     },
   },
@@ -57,7 +54,6 @@ module.exports = [
     ignores: ['**/.next/**', '**/node_modules/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js'],
     plugins: {
       '@typescript-eslint': typescript.plugin,
-      'import': importPlugin,
       'react': reactPlugin,
       'react-hooks': reactHooksPlugin,
       'jsx-a11y': jsxA11yPlugin,
@@ -108,7 +104,6 @@ module.exports = [
       'no-undef': 'off',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'import/order': 'off',
       'jsx-a11y/label-has-associated-control': 'off',
       'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
@@ -120,7 +115,6 @@ module.exports = [
     ignores: ['**/.next/**', '**/node_modules/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js'],
     plugins: {
       '@typescript-eslint': typescript.plugin,
-      'import': importPlugin,
       'prettier': prettierPlugin,
     },
     languageOptions: {
@@ -146,7 +140,6 @@ module.exports = [
       '@typescript-eslint/ban-ts-comment': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'import/order': 'off',
       'jsx-a11y/label-has-associated-control': 'off',
       'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
@@ -158,7 +151,6 @@ module.exports = [
     ignores: ['**/.next/**', '**/node_modules/**', '**/dist/**', '**/__tests__/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js', '**/ormconfig.ts'],
     plugins: {
       '@typescript-eslint': typescript.plugin,
-      'import': importPlugin,
       'react': reactPlugin,
       'react-hooks': reactHooksPlugin,
       'jsx-a11y': jsxA11yPlugin,
@@ -198,25 +190,6 @@ module.exports = [
       '@typescript-eslint/prefer-nullish-coalescing': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'import/order': [
-        'error',
-        {
-          groups: ['builtin', 'external', 'internal'],
-          pathGroups: [
-            {
-              pattern: 'react',
-              group: 'external',
-              position: 'before',
-            },
-          ],
-          pathGroupsExcludedImportTypes: ['react'],
-          'newlines-between': 'always',
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true,
-          },
-        },
-      ],
       'jsx-a11y/label-has-associated-control': 'off',
       'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
@@ -228,7 +201,6 @@ module.exports = [
     ignores: ['**/.next/**', '**/node_modules/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js'],
     plugins: {
       '@typescript-eslint': typescript.plugin,
-      'import': importPlugin,
       'react': reactPlugin,
       'react-hooks': reactHooksPlugin,
       'jsx-a11y': jsxA11yPlugin,
@@ -265,25 +237,6 @@ module.exports = [
       '@typescript-eslint/ban-ts-comment': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'import/order': [
-        'error',
-        {
-          groups: ['builtin', 'external', 'internal'],
-          pathGroups: [
-            {
-              pattern: 'react',
-              group: 'external',
-              position: 'before',
-            },
-          ],
-          pathGroupsExcludedImportTypes: ['react'],
-          'newlines-between': 'always',
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true,
-          },
-        },
-      ],
       'jsx-a11y/label-has-associated-control': 'off',
       'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
@@ -295,7 +248,6 @@ module.exports = [
     ignores: ['**/.next/**', '**/node_modules/**', '**/app/**', '**/__tests__/**', '**/scripts/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js', '**/ormconfig.ts'],
     plugins: {
       '@typescript-eslint': typescript.plugin,
-      'import': importPlugin,
       'react': reactPlugin,
       'react-hooks': reactHooksPlugin,
       'jsx-a11y': jsxA11yPlugin,
@@ -340,25 +292,6 @@ module.exports = [
       '@typescript-eslint/ban-ts-comment': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'import/order': [
-        'error',
-        {
-          groups: ['builtin', 'external', 'internal'],
-          pathGroups: [
-            {
-              pattern: 'react',
-              group: 'external',
-              position: 'before',
-            },
-          ],
-          pathGroupsExcludedImportTypes: ['react'],
-          'newlines-between': 'always',
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true,
-          },
-        },
-      ],
       'jsx-a11y/label-has-associated-control': 'off',
       'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
@@ -376,7 +309,6 @@ module.exports = [
       '**/*.config.*',
     ],
     plugins: {
-      'import': importPlugin,
       'prettier': prettierPlugin,
     },
     languageOptions: {
@@ -396,7 +328,6 @@ module.exports = [
       },
     },
     rules: {
-      'import/order': 'off',
       'prettier/prettier': 'error',
     },
   },
