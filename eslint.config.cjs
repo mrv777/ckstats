@@ -1,8 +1,5 @@
 const js = require('@eslint/js');
 const nextPlugin = require('@next/eslint-plugin-next');
-const reactPlugin = require('eslint-plugin-react');
-const reactHooksPlugin = require('eslint-plugin-react-hooks');
-const jsxA11yPlugin = require('eslint-plugin-jsx-a11y');
 const prettierPlugin = require('eslint-plugin-prettier');
 const typescript = require('typescript-eslint');
 
@@ -54,9 +51,6 @@ module.exports = [
     ignores: ['**/.next/**', '**/node_modules/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js'],
     plugins: {
       '@typescript-eslint': typescript.plugin,
-      'react': reactPlugin,
-      'react-hooks': reactHooksPlugin,
-      'jsx-a11y': jsxA11yPlugin,
       'prettier': prettierPlugin,
       'next': nextPlugin,
     },
@@ -87,15 +81,8 @@ module.exports = [
         project: true,
       },
     },
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
     rules: {
       'next/no-html-link-for-pages': 'error',
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/ban-ts-comment': 'error',
@@ -104,8 +91,6 @@ module.exports = [
       'no-undef': 'off',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'jsx-a11y/label-has-associated-control': 'off',
-      'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
   },
 
@@ -140,8 +125,6 @@ module.exports = [
       '@typescript-eslint/ban-ts-comment': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'jsx-a11y/label-has-associated-control': 'off',
-      'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
   },
 
@@ -151,9 +134,6 @@ module.exports = [
     ignores: ['**/.next/**', '**/node_modules/**', '**/dist/**', '**/__tests__/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js', '**/ormconfig.ts'],
     plugins: {
       '@typescript-eslint': typescript.plugin,
-      'react': reactPlugin,
-      'react-hooks': reactHooksPlugin,
-      'jsx-a11y': jsxA11yPlugin,
       'prettier': prettierPlugin,
       'next': nextPlugin,
     },
@@ -174,15 +154,8 @@ module.exports = [
         project: true,
       },
     },
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
     rules: {
       'next/no-html-link-for-pages': 'error',
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/ban-ts-comment': 'error',
@@ -190,8 +163,6 @@ module.exports = [
       '@typescript-eslint/prefer-nullish-coalescing': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'jsx-a11y/label-has-associated-control': 'off',
-      'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
   },
 
@@ -201,9 +172,6 @@ module.exports = [
     ignores: ['**/.next/**', '**/node_modules/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js'],
     plugins: {
       '@typescript-eslint': typescript.plugin,
-      'react': reactPlugin,
-      'react-hooks': reactHooksPlugin,
-      'jsx-a11y': jsxA11yPlugin,
       'prettier': prettierPlugin,
       'next': nextPlugin,
     },
@@ -223,22 +191,13 @@ module.exports = [
         project: false,
       },
     },
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
     rules: {
       'next/no-html-link-for-pages': 'error',
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/ban-ts-comment': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'jsx-a11y/label-has-associated-control': 'off',
-      'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
   },
 
@@ -248,9 +207,6 @@ module.exports = [
     ignores: ['**/.next/**', '**/node_modules/**', '**/app/**', '**/__tests__/**', '**/scripts/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js', '**/ormconfig.ts'],
     plugins: {
       '@typescript-eslint': typescript.plugin,
-      'react': reactPlugin,
-      'react-hooks': reactHooksPlugin,
-      'jsx-a11y': jsxA11yPlugin,
       'prettier': prettierPlugin,
       'next': nextPlugin,
     },
@@ -278,22 +234,13 @@ module.exports = [
         project: false,
       },
     },
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
     rules: {
       'next/no-html-link-for-pages': 'error',
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/ban-ts-comment': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'jsx-a11y/label-has-associated-control': 'off',
-      'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
   },
 
