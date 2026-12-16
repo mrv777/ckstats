@@ -1,23 +1,13 @@
 const js = require('@eslint/js');
 const nextPlugin = require('@next/eslint-plugin-next');
-const importPlugin = require('eslint-plugin-import');
-const reactPlugin = require('eslint-plugin-react');
-const reactHooksPlugin = require('eslint-plugin-react-hooks');
-const jsxA11yPlugin = require('eslint-plugin-jsx-a11y');
 const prettierPlugin = require('eslint-plugin-prettier');
-const typescriptPlugin = require('@typescript-eslint/eslint-plugin');
-const typescriptParser = require('@typescript-eslint/parser');
-const { FlatCompat } = require('@eslint/eslintrc');
+const typescript = require('typescript-eslint');
 
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-// Use Next.js legacy config through compat layer
-const nextLegacyConfigs = compat.config(nextPlugin.configs['core-web-vitals']);
+// Next.js core-web-vitals flat config
+const nextCoreWebVitals = nextPlugin.configs['core-web-vitals'];
 
 module.exports = [
-  ...nextLegacyConfigs,
+  nextCoreWebVitals,
   // 0. Global ignores for generated files
   {
     ignores: ['**/.next/**', '**/node_modules/**', '**/dist/**', '**/.pnpm-store/**', '**/pnpm-lock.yaml', '**/ormconfig.ts'],
@@ -36,7 +26,6 @@ module.exports = [
     ],
     ignores: ['**/.next/**', '**/node_modules/**'],
     plugins: {
-      'import': importPlugin,
       'prettier': prettierPlugin,
     },
     languageOptions: {
@@ -52,7 +41,6 @@ module.exports = [
       },
     },
     rules: {
-      'import/order': 'off',
       'prettier/prettier': 'off',
     },
   },
@@ -62,11 +50,7 @@ module.exports = [
     files: ['**/__tests__/**/*.{js,jsx,ts,tsx}'],
     ignores: ['**/.next/**', '**/node_modules/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js'],
     plugins: {
-      '@typescript-eslint': typescriptPlugin,
-      'import': importPlugin,
-      'react': reactPlugin,
-      'react-hooks': reactHooksPlugin,
-      'jsx-a11y': jsxA11yPlugin,
+      '@typescript-eslint': typescript.plugin,
       'prettier': prettierPlugin,
       'next': nextPlugin,
     },
@@ -87,7 +71,7 @@ module.exports = [
         afterAll: 'readonly',
         global: 'readonly',
       },
-      parser: typescriptParser,
+      parser: typescript.parser,
       parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',
@@ -97,15 +81,8 @@ module.exports = [
         project: true,
       },
     },
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
     rules: {
       'next/no-html-link-for-pages': 'error',
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/ban-ts-comment': 'error',
@@ -114,9 +91,6 @@ module.exports = [
       'no-undef': 'off',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'import/order': 'off',
-      'jsx-a11y/label-has-associated-control': 'off',
-      'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
   },
 
@@ -125,8 +99,7 @@ module.exports = [
     files: ['**/scripts/**/*.{js,ts}'],
     ignores: ['**/.next/**', '**/node_modules/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js'],
     plugins: {
-      '@typescript-eslint': typescriptPlugin,
-      'import': importPlugin,
+      '@typescript-eslint': typescript.plugin,
       'prettier': prettierPlugin,
     },
     languageOptions: {
@@ -139,7 +112,7 @@ module.exports = [
         setInterval: 'readonly',
         clearInterval: 'readonly',
       },
-      parser: typescriptParser,
+      parser: typescript.parser,
       parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',
@@ -152,9 +125,6 @@ module.exports = [
       '@typescript-eslint/ban-ts-comment': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'import/order': 'off',
-      'jsx-a11y/label-has-associated-control': 'off',
-      'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
   },
 
@@ -163,11 +133,7 @@ module.exports = [
     files: ['**/*.{ts,tsx}'],
     ignores: ['**/.next/**', '**/node_modules/**', '**/dist/**', '**/__tests__/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js', '**/ormconfig.ts'],
     plugins: {
-      '@typescript-eslint': typescriptPlugin,
-      'import': importPlugin,
-      'react': reactPlugin,
-      'react-hooks': reactHooksPlugin,
-      'jsx-a11y': jsxA11yPlugin,
+      '@typescript-eslint': typescript.plugin,
       'prettier': prettierPlugin,
       'next': nextPlugin,
     },
@@ -178,7 +144,7 @@ module.exports = [
         process: 'readonly',
         fetch: 'readonly',
       },
-      parser: typescriptParser,
+      parser: typescript.parser,
       parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',
@@ -188,15 +154,8 @@ module.exports = [
         project: true,
       },
     },
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
     rules: {
       'next/no-html-link-for-pages': 'error',
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/ban-ts-comment': 'error',
@@ -204,27 +163,6 @@ module.exports = [
       '@typescript-eslint/prefer-nullish-coalescing': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'import/order': [
-        'error',
-        {
-          groups: ['builtin', 'external', 'internal'],
-          pathGroups: [
-            {
-              pattern: 'react',
-              group: 'external',
-              position: 'before',
-            },
-          ],
-          pathGroupsExcludedImportTypes: ['react'],
-          'newlines-between': 'always',
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true,
-          },
-        },
-      ],
-      'jsx-a11y/label-has-associated-control': 'off',
-      'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
   },
 
@@ -233,11 +171,7 @@ module.exports = [
     files: ['**/app/**/*.{js,jsx}'],
     ignores: ['**/.next/**', '**/node_modules/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js'],
     plugins: {
-      '@typescript-eslint': typescriptPlugin,
-      'import': importPlugin,
-      'react': reactPlugin,
-      'react-hooks': reactHooksPlugin,
-      'jsx-a11y': jsxA11yPlugin,
+      '@typescript-eslint': typescript.plugin,
       'prettier': prettierPlugin,
       'next': nextPlugin,
     },
@@ -247,7 +181,7 @@ module.exports = [
         console: 'writable',
         fetch: 'readonly',
       },
-      parser: typescriptParser,
+      parser: typescript.parser,
       parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',
@@ -257,41 +191,13 @@ module.exports = [
         project: false,
       },
     },
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
     rules: {
       'next/no-html-link-for-pages': 'error',
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/ban-ts-comment': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'import/order': [
-        'error',
-        {
-          groups: ['builtin', 'external', 'internal'],
-          pathGroups: [
-            {
-              pattern: 'react',
-              group: 'external',
-              position: 'before',
-            },
-          ],
-          pathGroupsExcludedImportTypes: ['react'],
-          'newlines-between': 'always',
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true,
-          },
-        },
-      ],
-      'jsx-a11y/label-has-associated-control': 'off',
-      'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
   },
 
@@ -300,11 +206,7 @@ module.exports = [
     files: ['**/*.{js,jsx}'],
     ignores: ['**/.next/**', '**/node_modules/**', '**/app/**', '**/__tests__/**', '**/scripts/**', '**/*.config.*', '**/jest.setup.js', '**/next.config.js', '**/tailwind.config.js', '**/postcss.config.js', '**/jest.config.js', '**/ormconfig.ts'],
     plugins: {
-      '@typescript-eslint': typescriptPlugin,
-      'import': importPlugin,
-      'react': reactPlugin,
-      'react-hooks': reactHooksPlugin,
-      'jsx-a11y': jsxA11yPlugin,
+      '@typescript-eslint': typescript.plugin,
       'prettier': prettierPlugin,
       'next': nextPlugin,
     },
@@ -322,7 +224,7 @@ module.exports = [
         document: 'readonly',
         window: 'readonly',
       },
-      parser: typescriptParser,
+      parser: typescript.parser,
       parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',
@@ -332,41 +234,13 @@ module.exports = [
         project: false,
       },
     },
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
     rules: {
       'next/no-html-link-for-pages': 'error',
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/ban-ts-comment': 'error',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'import/order': [
-        'error',
-        {
-          groups: ['builtin', 'external', 'internal'],
-          pathGroups: [
-            {
-              pattern: 'react',
-              group: 'external',
-              position: 'before',
-            },
-          ],
-          pathGroupsExcludedImportTypes: ['react'],
-          'newlines-between': 'always',
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true,
-          },
-        },
-      ],
-      'jsx-a11y/label-has-associated-control': 'off',
-      'jsx-a11y/no-noninteractive-tabindex': 'off',
     },
   },
 
@@ -382,7 +256,6 @@ module.exports = [
       '**/*.config.*',
     ],
     plugins: {
-      'import': importPlugin,
       'prettier': prettierPlugin,
     },
     languageOptions: {
@@ -402,7 +275,6 @@ module.exports = [
       },
     },
     rules: {
-      'import/order': 'off',
       'prettier/prettier': 'error',
     },
   },

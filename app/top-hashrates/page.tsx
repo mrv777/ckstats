@@ -1,7 +1,5 @@
 export const revalidate = 60;
 
-import React from 'react';
-
 import TopUserHashrates from '../../components/TopUserHashrates';
 
 export const metadata = {

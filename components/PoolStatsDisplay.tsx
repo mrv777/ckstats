@@ -14,6 +14,7 @@ import {
   calculatePercentageChange,
   getPercentageChangeColor,
   calculateAverageTimeToBlock,
+  calculateLuck,
 } from '../utils/helpers';
 
 const CountdownTimer = dynamic(() => import('./CountdownTimer'), {
@@ -110,7 +111,7 @@ export default function PoolStatsDisplay({
   return (
     <div className="grid grid-cols-1 gap-4">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-        <div className="card card-compact">
+        <div className="card card-sm">
           <div className="card-body">
             <div className="flex items-center justify-between gap-2">
               <h2 className="card-title">General Info</h2>
@@ -162,7 +163,7 @@ export default function PoolStatsDisplay({
           </div>
         </div>
         {statGroups.map((group) => (
-          <div key={group.title} className="card card-compact">
+          <div key={group.title} className="card card-sm">
             <div className="card-body">
               <h2 className="card-title">{group.title}</h2>
               <div className="stats stats-vertical lg:stats-horizontal shadow-lg my-2">
@@ -177,6 +178,16 @@ export default function PoolStatsDisplay({
                         Idle: {formatNumber(stats.idle)}
                       </div>
                     )}
+                    {key === 'diff' && (
+                      <div className="stat-desc tooltip tooltip-end text-left">
+                        <div className="tooltip-content">
+                          Odds of a round lasting this long,
+                          <br />
+                          relative to an average round
+                        </div>
+                        Luck: {calculateLuck(stats.diff)}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -184,7 +195,7 @@ export default function PoolStatsDisplay({
           </div>
         ))}
       </div>
-      <div className="card card-compact">
+      <div className="card card-sm">
         <div className="card-body">
           <h2 className="card-title">{hashrateGroup.title}</h2>
           <div className="stats stats-vertical lg:stats-horizontal shadow-lg my-2">

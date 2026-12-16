@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2020",
+    "target": "ES2023",
     "lib": [
       "dom",
       "dom.iterable",
@@ -11,12 +11,13 @@
     "strict": false,
     "noEmit": true,
     "incremental": true,
+    "rootDir": ".",
     "module": "esnext",
     "esModuleInterop": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "plugins": [
       {
         "name": "next"
@@ -24,7 +25,11 @@
     ],
     "strictNullChecks": true,
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true
+    "emitDecoratorMetadata": true,
+    "types": [
+      "node",
+      "jest"
+    ]
   },
   "include": [
     "next-env.d.ts",
@@ -32,7 +37,8 @@
     "**/*.ts",
     "**/*.tsx",
     "scripts/seed.js",
-    "migrations/YYYYMMDDHHMMSS_create_pool_stats.js"
+    "migrations/YYYYMMDDHHMMSS_create_pool_stats.js",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
