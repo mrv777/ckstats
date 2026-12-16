@@ -5,6 +5,11 @@ overrides:
   # glob < 14 is deprecated upstream; jest 30 (jest-config/runtime/reporters)
   # and test-exclude (via babel-plugin-istanbul) still pin glob@^10/^13
   glob: ^14.0.0
+  # minimatch < 11.0.12 is flagged: GHSA-g3hv-75wg-m249 (DoS, fixed in 11.0.1) and
+  # GHSA-c859-jr93-m5j4 (escape(), fixed in 11.0.8). test-exclude (via
+  # babel-plugin-istanbul, in jest's coverage chain) still pins ^10.2.2. Force the
+  # patched floor until jest updates upstream; scoped to test-exclude only.
+  "test-exclude>minimatch": ^11.0.12
 allowBuilds:
   sharp: true
   unrs-resolver: true
